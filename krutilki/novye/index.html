@@ -102,7 +102,7 @@ let AT=null;const NT={"r": 375.3, "s": 147, "m": 254.0, "kS": 135.8, "kO": 124.8
 const g=v*Math.PI/180,c=(r,w,col,b)=>{nc.beginPath();nc.lineCap='round';nc.lineWidth=w;nc.strokeStyle=col;nc.shadowBlur=b;nc.shadowColor='rgba(255,170,90,.9)';nc.arc(500,500,r,g-Math.PI/2-.045,g-Math.PI/2+.045);nc.stroke();nc.shadowBlur=0};c(NT.m,7,'#fff3e2',16)};
 /* 4-7: листы кадров. Между двумя соседними кадрами диск доворачивается сам, поэтому ход плавный, а свет стоит на месте */
 const RZ={"nZ": {"o": 0.19444444444444445, "k": 115.38, "a": 1, "R": 0.43333333333333335, "w": 0.1277777777777778, "y": 0.3055555555555556}, "nL": {"k": 113.85, "a": 1, "R": 0.43916666666666665}, "nB": {"k": 118.3, "a": 1.843, "X": 0.3729411764705883, "Y": 0.28433458489778896, "h": 0.564}, "nR": {"k": 107.3, "a": 2.8415, "X": 0.39666666666666667, "Y": 0.1702127659574468, "h": 0.564}},SC={4:'nZ',5:'nL',6:'nB',7:'nR'},cv=$('.cv'),cx=cv.getContext('2d'),L={},md=(a,n)=>((a%n)+n)%n;
-const pic=n=>L[n]||(L[n]=new Promise((ok,no)=>{const m=new Image;m.onload=()=>(m.decode?m.decode().catch(()=>{}):Promise.resolve()).then(()=>{L[n].im=m;ok(m)});m.onerror=no;m.src=`img/${n}.webp?3`}));
+const pic=n=>L[n]||(L[n]=new Promise((ok,no)=>{const m=new Image;m.onload=()=>(m.decode?m.decode().catch(()=>{}):Promise.resolve()).then(()=>{L[n].im=m;ok(m)});m.onerror=no;m.src=`img/${n}.webp?4`}));
 const size=()=>{const v=V(),z=RZ[SC[v]];if(!z)return;const w=Math.min(1400,Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1)));if(w&&cv.width!==w){cv.width=w;cv.height=Math.round(w*(z.h||1))}};
 /* t нового кадра поверх старого, углы в градусах, d: куда крутится предмет */
 const disk=(im,n,c,s,R,deg,d)=>{const W=cv.width,f=md(deg,360)/(360/n),a=Math.floor(f+1e-4),t=f-a;for(const[k,o]of t>.004?[[a,1],[a+1,t]]:[[a,1]]){const i=k%n;cx.save();cx.globalAlpha=o;cx.translate(W/2,W/2);cx.rotate(d*(f-k)*2*Math.PI/n);cx.drawImage(im,i%c*s,Math.floor(i/c)*s,s,s,-R*W,-R*W,2*R*W,2*R*W);cx.restore()}};
@@ -161,7 +161,7 @@ b.onclick=()=>{ZN=!ZN;try{localStorage.zvuk=ZN?'1':'0'}catch{}d();if(ZN){zon();Z
 return run})();zv.q=1;
 
 const paint=v=>{ang=v;zv(V(),v);const m=V();if(m===8)arc(v);else if(m===9)ntc(v);else{size();cx.clearRect(0,0,cv.width,cv.height);draw[m](v);if(m===7)scale(v)}const s=((Math.round(v/45)%8)+8)%8;if(s!==cur)show(s)};const turn=ease(()=>ang,paint);
-const im=(q,f)=>{const e=$(q);e.src=`img/${f}.webp?3`;return e.decode().catch(()=>{})};
+const im=(q,f)=>{const e=$(q);e.src=`img/${f}.webp?4`;return e.decode().catch(()=>{})};
 const FN={4:['nZ-f','nZ-k','nZ-o','nZ-r'],5:['nLb-f','nL-k'],6:['nB-f','nB-k'],7:['nR-f','nR-k']};
 const load=v=>(FN[v]?Promise.all([im('.sh',FN[v][0]),...FN[v].slice(1).map(pic)]):Promise.all(v===8?[im('.sh','ten-s'),im('.bd','telo-s'),im('.l0','svet-s'),im('.l1','svet-s')]:[im('.sh','ten-o'),im('.bd','telo-o'),pic('vyemki-o').then(m=>{AT=m})])).then(()=>{if(V()===v)paint(ang)}).catch(()=>{});
 const setV=v=>{VV.dataset.v=v;VV.dataset.g=v===5||v===9?'l':'c';$$('.vr button').forEach((b,i)=>{b.classList.toggle('on',i===v-1);b.setAttribute('aria-pressed',i===v-1)});if(v!==7)PB().forEach(b=>b.style.transform=b.style.visibility='');cv.width=0;fix();paint(ang);return load(v)};
