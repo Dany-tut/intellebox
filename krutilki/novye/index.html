@@ -66,6 +66,7 @@ h1{font-size:clamp(30px,min(3.72vw,6.5vh),55px);text-wrap:initial}.top p{margin:
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /*vr9*/.vr{max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}.vr button{flex:none}@media(max-width:860px){.vr button:not(.on){min-width:28px;padding-left:7px;padding-right:7px}}
 /*vr10*/@media(max-width:860px){.vr{top:10px;bottom:auto;left:auto;right:14px;translate:none;max-width:calc(100vw - 80px);height:46px;align-items:center}.vr .on span{display:none}.vr button,.vr button:not(.on){min-width:28px;height:38px;padding:0 6px}.logo{font-size:0;gap:0}}
+/*zv*/.zv{position:fixed;z-index:29;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.78);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(36,56,76,.12),0 6px 18px -8px rgba(36,56,76,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer}.zv svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.zv[aria-pressed=false]{color:#6b7e8f}@media(max-width:860px){.zv{top:14px;bottom:auto;left:62px;right:auto;width:38px;height:38px}.zv svg{width:20px}.logo{width:42px;padding:0;justify-content:center}.vr{max-width:calc(100vw - 116px)}.vr button,.vr button:not(.on){min-width:25px;padding:0 4px}}
 </style></head><body>
 <header class="hd"><a class="logo" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6"/><path d="M1 13h24M13 1v24" opacity=".4"/><path d="M13 13h12v6a6 6 0 0 1-6 6h-6z" fill="#e07a3c" stroke="none"/></svg>INTELLEBOX</a><div class="nv"><nav aria-label="Разделы"><a href="#">Решения</a><a href="#">Для кого</a></nav><a class="btn s" href="#" tabindex="-1">Записаться на демо</a></div></header>
 <main id="top"><section class="b1" id="g1"><div class="in"><div class="top"><h1>Экосистема готовых решений <br>для работы с&nbsp;интеллектуальной собственностью</h1><p>Управляйте правами на&nbsp;дизайн, изобретения, товарные знаки, программы, тексты и&nbsp;ноу-хау.</p><a class="btn" href="#">Записаться на демо<i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg></i></a></div>
@@ -128,7 +129,35 @@ cx.globalCompositeOperation='multiply';G(W*.075,'255,178,112',.5);cx.globalCompo
 const g=cx.createLinearGradient(x-w,0,x+w,0);[[0,'#c2520f'],[.12,'#f07a22'],[.36,'#ff9a45'],[.5,'#ffe3bd'],[.64,'#ff9a45'],[.88,'#f07a22'],[1,'#c2520f']].forEach(q=>g.addColorStop(...q));cx.fillStyle=g;cx.fillRect(x-w,y0,2*w,h);cx.restore()}};
 /* шкала этапов над колесом едет вместе с ним */
 const PB=()=>$$('.ph button'),scale=v=>{const w=$('.ph').clientWidth,st=Math.max(w*.155,innerWidth<861?168:186);PB().forEach((b,i)=>{const o=md(i-v/45+4,8)-4;b.style.transform=`translateX(calc(-50% + ${(o*st).toFixed(1)}px))`;b.style.visibility=Math.abs(o)*st>w/2+110?'hidden':''})};
-const paint=v=>{ang=v;const m=V();if(m===8)arc(v);else if(m===9)ntc(v);else{size();cx.clearRect(0,0,cv.width,cv.height);draw[m](v);if(m===7)scale(v)}const s=((Math.round(v/45)%8)+8)%8;if(s!==cur)show(s)};const turn=ease(()=>ang,paint);
+/* звук вращения: у каждого варианта свой. Файлов нет, всё считается здесь. st — через сколько градусов рисочка, t — рисочка, s — встал на этап.
+   Удар = [частота, сила, затухание мс]..., n — шум [сила, затухание мс, яркость 0..1], d — второй удар через мс [мс, сила], g — громкость */
+const zv=(()=>{
+const ZT={
+1:{st:7.5,t:{m:[[3150,1,9],[5230,.7,7],[7900,.45,4]],n:[.35,2,.9],g:.13},s:{m:[[1480,1,26],[2960,.6,20],[4710,.4,14]],n:[.5,3,.8],g:.34}},
+2:{st:15,t:{m:[[4180,1,16],[6900,.3,8]],n:[.08,1,.9],g:.05},s:{m:[[2093,1,150],[4240,.42,95],[6420,.2,50]],n:[.12,2,.9],g:.2}},
+3:{st:9,t:{m:[[2350,1,5],[3820,.55,3.5]],n:[.45,1.6,.6],g:.15},s:{m:[[1120,1,17],[2510,.55,10],[3900,.25,6]],n:[.4,2.5,.6],g:.36}},
+4:{st:15,t:{m:[[880,1,7],[1650,.4,4]],n:[.5,2.4,.35],g:.17},s:{m:[[410,1,24],[930,.6,13],[1720,.2,6]],n:[.6,4,.35],g:.46}},
+5:{st:3.75,t:{m:[[4600,.8,2.2],[2700,.7,2.6]],n:[.7,1,.8],g:.1},s:{m:[[170,1,48],[430,.7,30],[1240,.4,16],[2900,.15,9]],n:[.5,5,.4],d:[62,.55],g:.55}},
+6:{st:11.25,t:{m:[[1850,1,6],[3300,.6,4]],n:[.6,2,.7],d:[11,.5],g:.15},s:{m:[[760,1,15],[1900,.7,10],[3400,.3,6]],n:[.7,3,.6],d:[34,.8],g:.38}},
+7:{st:5.625,t:{m:[[1250,1,4.5],[2100,.5,3]],n:[.6,2,.45],g:.17},s:{m:[[620,1,16],[1300,.5,9]],n:[.5,3,.4],g:.34}},
+8:{st:0,s:{m:[[540,1,13],[1420,.55,7],[2600,.25,4]],n:[.6,2,.55],d:[78,.5],g:.4}},
+9:{st:22.5,t:{m:[[300,1,15],[620,.3,8]],n:[.12,3,.2],g:.17},s:{m:[[190,1,42],[395,.55,24],[810,.2,9]],n:[.25,3,.25],g:.55}}};
+const zbuf=(z,sr)=>{const L=Math.ceil(sr*((z.d?z.d[0]:0)+7*Math.max(...z.m.map(m=>m[2]),z.n[1]))/1000),b=new Float32Array(L);
+for(const[o,a]of z.d?[[0,1],z.d]:[[0,1]]){const s=Math.round(o*sr/1000);let l=0;for(let i=s;i<L;i++){const t=(i-s)/sr*1000,at=Math.min(1,t/.35);let x=0;for(const[f,p,k]of z.m)x+=p*Math.sin(2*Math.PI*f*(o?1.09:1)*t/1000)*Math.exp(-t/k);l+=z.n[2]*(Math.random()*2-1-l);b[i]+=a*at*(x+z.n[0]*2*l*Math.exp(-t/z.n[1]))}}
+let p=0;for(const x of b)p=Math.max(p,Math.abs(x));const e=Math.min(L,sr*.004|0);for(let i=0;i<L;i++)b[i]*=z.g/p*(i>L-e?(L-i)/e:1);return b};
+let ZA=null,ZO=null,ZB={},ZN=true,zl=null,zk=null,zu=0;try{ZN=localStorage.zvuk!=='0'}catch{}
+const zon=()=>{if(!ZN)return;if(!ZA){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ZA=new C;ZO=ZA.createDynamicsCompressor();ZO.threshold.value=-12;ZO.connect(ZA.destination)}if(ZA.state!=='running')ZA.resume().catch(()=>{})},
+zp=(v,k,w=0)=>{const z=ZT[v][k];if(!z)return;const q=v+k,b=ZB[q]||(ZB[q]=[0,1,2].map(()=>{const d=zbuf(z,ZA.sampleRate),u=ZA.createBuffer(1,d.length,ZA.sampleRate);u.copyToChannel(d,0);return u})),s=ZA.createBufferSource(),g=ZA.createGain();s.buffer=b[Math.random()*3|0];s.playbackRate.value=.97+Math.random()*.06;g.gain.value=zv.q*(k==='t'?.75+Math.random()*.25:1);s.connect(g).connect(ZO);s.start(ZA.currentTime+w);window.ZLOG?.push([v,k,zv.q])},
+/* вызывается на каждом кадре вращения: рисочки, которые прошли за кадр, раскладываются внутри него */
+run=(v,a)=>{const p=zl;zl=a;const k=Math.round(a/45),hit=Math.abs(a-k*45)<1.5;if(p===null||p===a){if(zk===null)zk=k;return}
+const on=ZN&&ZA&&ZA.state==='running'&&!document.hidden,st=ZT[v].st,n=st?Math.min(3,Math.abs(Math.floor(a/st+1e-6)-Math.floor(p/st+1e-6))):0,x=a>p?Math.floor(a/45):Math.ceil(a/45),pass=(a>p?Math.floor(p/45):Math.ceil(p/45))!==x&&Math.abs(a-p)<45;
+if(on)for(let i=0;i<n;i++)zp(v,'t',i*.016/n);const h=hit?k:pass?x:null;if(h!==null&&h!==zk){zk=h;const t=performance.now();if(on&&t-zu>70){zu=t;zp(v,'s')}}else if(!hit&&zk!==null&&Math.abs(a-zk*45)>8)zk=NaN};
+for(const t of['pointerdown','pointerup','click','keydown'])addEventListener(t,zon,{capture:true,passive:true});zon();
+{const b=document.createElement('button');b.type='button';b.className='zv';const d=()=>{b.setAttribute('aria-pressed',ZN);b.setAttribute('aria-label',ZN?'Выключить звук':'Включить звук');b.title=ZN?'Звук включён':'Звук выключен';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>'+(ZN?'<path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/>':'<path d="m16 9.8 4.4 4.4M20.4 9.8 16 14.2"/>')+'</svg>'};
+b.onclick=()=>{ZN=!ZN;try{localStorage.zvuk=ZN?'1':'0'}catch{}d();if(ZN){zon();ZA?.resume().then(()=>{zv.q=1;zp(V(),'s')})}};d();document.body.append(b)}
+return run})();zv.q=1;
+
+const paint=v=>{ang=v;zv(V(),v);const m=V();if(m===8)arc(v);else if(m===9)ntc(v);else{size();cx.clearRect(0,0,cv.width,cv.height);draw[m](v);if(m===7)scale(v)}const s=((Math.round(v/45)%8)+8)%8;if(s!==cur)show(s)};const turn=ease(()=>ang,paint);
 const im=(q,f)=>{const e=$(q);e.src=`img/${f}.webp?3`;return e.decode().catch(()=>{})};
 const FN={4:['nZ-f','nZ-k','nZ-o','nZ-r'],5:['nLb-f','nL-k'],6:['nB-f','nB-k'],7:['nR-f','nR-k']};
 const load=v=>(FN[v]?Promise.all([im('.sh',FN[v][0]),...FN[v].slice(1).map(pic)]):Promise.all(v===8?[im('.sh','ten-s'),im('.bd','telo-s'),im('.l0','svet-s'),im('.l1','svet-s')]:[im('.sh','ten-o'),im('.bd','telo-o'),pic('vyemki-o').then(m=>{AT=m})])).then(()=>{if(V()===v)paint(ang)}).catch(()=>{});
@@ -150,7 +179,7 @@ dial.onpointermove=e=>{if(!dg)return;const d=mv(e,dg);dg.m+=Math.abs(d);dg.v+=d;
 const up=e=>{if(!dg)return;const q=dg,v=V();dg=null;dial.classList.remove('dr');if(q.m>3){tgt=Math.round(tgt/45)*45;turn(tgt)}else if(e.type==='pointerup'){if(q.i!=null)to(+q.i);else if(v===4)to(md(Math.round((ang+q.a)/45),8));else if(v===5)to(md(Math.round(q.a/45),8));else if(v<8)step(1)}};dial.onpointerup=dial.onpointercancel=up;
 document.addEventListener('click',e=>{const h=e.target.closest('a[href="#"]');if(h)e.preventDefault()});
 /* этапы листаются сами раз в 3 секунды; своё действие, клавиатура, скрытая вкладка и уход первого экрана из вида это приостанавливают */
-let au=0,see=true;const auto=(m=3000)=>{clearTimeout(au);if(calm)return;au=setTimeout(()=>{if(!window.AUTO_OFF&&!dg&&see&&!document.hidden&&!$('.so:hover')&&!$('.b1 :focus-visible')){$('.tx').setAttribute('aria-live','off');step(1)}auto()},m)},man=()=>{$('.tx').setAttribute('aria-live','polite');auto(5000)};
+let au=0,see=true;const auto=(m=3000)=>{clearTimeout(au);if(calm)return;au=setTimeout(()=>{if(!window.AUTO_OFF&&!dg&&see&&!document.hidden&&!$('.so:hover')&&!$('.b1 :focus-visible')){$('.tx').setAttribute('aria-live','off');zv.q=.35;step(1)}auto()},m)},man=()=>{zv.q=1;$('.tx').setAttribute('aria-live','polite');auto(5000)};
 for(const t of['pointerdown','keydown'])$('.b1').addEventListener(t,man);dial.addEventListener('pointerup',man);new IntersectionObserver(e=>{see=e[0].isIntersecting},{threshold:.15}).observe(dial);
 /* высота текста и ссылок сразу по самому длинному этапу, поэтому стрелки и диск не сдвигаются */
 const fix=()=>{for(const[q,f]of[['.tx',TH],['.so',SH]]){const e=$(q),c=e.cloneNode();c.removeAttribute('aria-live');c.classList.remove('sw');e.after(c);e.style.display='none';c.style.minHeight=0;let h=0;ST.forEach((s,i)=>{c.innerHTML=f(i);h=Math.max(h,c.getBoundingClientRect().height)});c.remove();e.style.display='';e.style.minHeight=Math.ceil(h)+'px'}};
