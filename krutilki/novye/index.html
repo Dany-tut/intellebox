@@ -28,9 +28,9 @@ h1{font-size:clamp(30px,min(3.72vw,6.5vh),55px);text-wrap:initial}.top p{margin:
 .dial{grid-area:d;justify-self:center;position:relative;width:var(--d);aspect-ratio:1;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:50%}.dial:focus-visible{outline-offset:12px;border-radius:50%}.dial.dr{cursor:grabbing}
 /* картинка съёмки шире предмета: вокруг него тень и свет */
 .bx{position:absolute;width:var(--k);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;pointer-events:none}.bx img,.bx canvas{position:absolute;inset:0;width:100%;height:100%}
-[data-v="4"]{--k:115.21%;--a:1;--b:1.0000}[data-v="5"]{--k:113.64%;--a:1;--b:1.0000}[data-v="6"]{--k:118.11%;--a:1.8406;--b:1.7751}[data-v="7"]{--k:107.14%;--a:2.8283;--b:1.7751}[data-v="8"]{--k:135.3%}[data-v="9"]{--k:124.4%}
+[data-v="4"]{--k:115.21%;--a:1;--b:1.0000}[data-v="5"]{--k:113.64%;--a:1;--b:1.0000}[data-v="6"]{--k:118.11%;--a:1.8406;--b:1.7751}[data-v="7"]{--k:107.14%;--a:2.8283;--b:1.7751}[data-v="8"]{--k:135.8%}[data-v="9"]{--k:124.8%}
 .dial b{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;font-weight:500;pointer-events:none}.dial b span{font-size:calc(var(--d)*.25);line-height:1;letter-spacing:-.045em;font-weight:400;color:#22364a}.dial b i{font-style:normal;font-size:clamp(13px,1.05vw,15px);line-height:1.25;color:var(--mut);margin-top:10px;max-width:12em;text-wrap:balance;font-weight:400}
-.dial b.sw>*{animation-duration:.5s}
+.dial b span.r{font-family:Arial,Helvetica,sans-serif;font-size:calc(var(--d)*.255)}.dial b.sw>*{animation-duration:.5s}
 .l0{opacity:.12}
 [data-g="c"] .rg,[data-v="8"] .nt,[data-v="9"] .l0,[data-v="9"] .l1,[data-v="9"] .dial b,body:not([data-v="8"],[data-v="9"]) :is(.bd,.l0,.l1,.nt),body:not([data-v="8"]) .dial b,:is([data-v="8"],[data-v="9"]) .cv{display:none}
 .so{grid-area:o;justify-self:end;width:min(100%,320px);min-height:236px;display:flex;flex-direction:column;justify-content:center}.so small{margin-bottom:6px}
@@ -89,14 +89,14 @@ const ease=(get,set,done)=>{let id=0;return to=>{cancelAnimationFrame(id);if(cal
 /* юридический знак этапа и что он значит */
 const ZN=[['NDA','Конфиденциальность'],['©','Авторское право'],['45','классов МКТУ'],['®','Товарный знак зарегистрирован'],['№','Номер в реестре'],['10','лет до продления знака'],['≈','Сходство обозначений'],['%','Роялти по лицензии']];
 /* варианты: 1-3 живут на соседней странице, 4-7 сняты по кадрам, 8-9 белая кнопка и оранжевое кольцо */
-const NM=["Металл", "Стекло", "Керамика", "Диск знаков", "Сейф", "Номер", "Колесо"],VV=document.body,V=()=>+VV.dataset.v,q0=+new URLSearchParams(location.search).get('v'),v0=q0>3&&q0<=NM.length?q0:4;
+const NM=["Металл", "Стекло", "Керамика", "Диск знаков", "Сейф", "Номер", "Колесо", "Кнопка", "Кольцо"],VV=document.body,V=()=>+VV.dataset.v,q0=+new URLSearchParams(location.search).get('v'),v0=q0>3&&q0<=NM.length?q0:4;
 $('.vr').innerHTML=NM.map((n,i)=>`<button type="button" aria-label="${i+1}. ${n}">${i+1}<span> ${n}</span></button>`).join('');
 const dial=$('.dial'),rg=$('.rg'),l1=$('.l1'),nc=$('.nt').getContext('2d');let ang=0,tgt=0,cur=-1;
 const RB=ST.map((s,i)=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.dataset.i=i;b.textContent=s[0];rg.append(b);const a=i*Math.PI/4,k=i%4?57:58.5;b.style.left=50+k*Math.sin(a)+'%';b.style.top=50-k*Math.cos(a)+'%';b.dataset.e=i%4?(i<4?'r':'l'):'c';return b});RB[2].dataset.e='r';RB[6].dataset.e='l';
 /* 1: свет идёт по краю и замыкается к восьмому этапу */
 const arc=v=>{const s=((v/45)%8+8)%8,f=s<=7?(s+1)/8:1-(s-7)*7/8,d=f*360,e=16;l1.style.maskImage=l1.style.webkitMaskImage=f>.985?'none':`conic-gradient(from ${-e/2}deg,transparent 0,#000 ${e}deg,#000 ${Math.max(e,d-e/2)}deg,transparent ${d+e/2}deg)`};
 /* 2: кольцо круглое, поэтому поворачиваются только две выемки: 72 снятых положения через 5° */
-let AT=null;const NT={"r": 376.5, "s": 147, "m": 254.7, "kS": 135.3, "kO": 124.4};const ntc=v=>{if(!AT)return;nc.clearRect(0,0,1000,1000);const put=(i,o)=>{i=((i%72)+72)%72;const a=i*5*Math.PI/180,x=500+NT.r*Math.sin(a)-NT.s/2,y=500-NT.r*Math.cos(a)-NT.s/2;nc.globalAlpha=o;nc.drawImage(AT,i%9*NT.s,Math.floor(i/9)*NT.s,NT.s,NT.s,Math.round(x),Math.round(y),NT.s,NT.s)};const f=v/5,a=Math.floor(f),t=f-a;for(const k of[0,36]){put(a+k,1);if(t>.02)put(a+1+k,t)}nc.globalAlpha=1;
+let AT=null;const NT={"r": 375.3, "s": 147, "m": 254.0, "kS": 135.8, "kO": 124.8};const ntc=v=>{if(!AT)return;nc.clearRect(0,0,1000,1000);const put=(i,o)=>{i=((i%72)+72)%72;const a=i*5*Math.PI/180,x=500+NT.r*Math.sin(a)-NT.s/2,y=500-NT.r*Math.cos(a)-NT.s/2;nc.globalAlpha=o;nc.drawImage(AT,i%9*NT.s,Math.floor(i/9)*NT.s,NT.s,NT.s,Math.round(x),Math.round(y),NT.s,NT.s)};const f=v/5,a=Math.floor(f),t=f-a;for(const k of[0,36]){put(a+k,1);if(t>.02)put(a+1+k,t)}nc.globalAlpha=1;
 const g=v*Math.PI/180,c=(r,w,col,b)=>{nc.beginPath();nc.lineCap='round';nc.lineWidth=w;nc.strokeStyle=col;nc.shadowBlur=b;nc.shadowColor='rgba(255,170,90,.9)';nc.arc(500,500,r,g-Math.PI/2-.045,g-Math.PI/2+.045);nc.stroke();nc.shadowBlur=0};c(NT.m,7,'#fff3e2',16)};
 /* 4-7: листы кадров. Между двумя соседними кадрами диск доворачивается сам, поэтому ход плавный, а свет стоит на месте */
 const RZ={"nZ": {"k": 115.21, "a": 1, "R": 0.434, "w": 0.127974358974359, "y": 0.30602564102564106}, "nL": {"k": 113.64, "a": 1, "R": 0.44}, "nB": {"k": 118.11, "a": 1.8406, "X": 0.3735294117647059, "Y": 0.28512008353637314, "h": 0.5633333333333334}, "nR": {"k": 107.14, "a": 2.8283, "X": 0.39716312056737596, "Y": 0.1696462293843636, "h": 0.5633333333333334}},SC={4:'nZ',5:'nL',6:'nB',7:'nR'},cv=$('.cv'),cx=cv.getContext('2d'),L={},md=(a,n)=>((a%n)+n)%n;
