@@ -95,7 +95,7 @@ const SO=[['Учёт и управление','Единая система ра�
 ['Калькулятор пошлин','Рассчитывайте расходы на регистрацию и другие юридически значимые действия.','Рассчитать пошлины',['Подача заявки','Экспертиза','Регистрация и продление']],
 ['Подбор специалиста','Патентные поверенные для регистрации, защиты и управления правами.','Подобрать специалиста',['Регистрация','Защита','Управление правами']]];
 const nb=t=>t.replace(/(^|[\s ])(и|в|с|к|о|на|до|по|от|для|как) /gi,'$1$2\u00a0'),md=(a,n)=>((a%n)+n)%n,N=6,Q=45;
-const ease=(get,set)=>{let id=0;return to=>{cancelAnimationFrame(id);if(calm)return set(to);let last=performance.now();const f=n=>{const v=get(),dt=Math.min(.05,(n-last)/1000);last=n;const x=v+(to-v)*(1-Math.exp(-dt*5));if(Math.abs(to-x)<.03)return set(to);set(x);id=requestAnimationFrame(f)};id=requestAnimationFrame(f)}};
+const ease=(get,set)=>{let id=0;return to=>{cancelAnimationFrame(id);if(calm)return set(to);let last=performance.now();const f=n=>{const v=get(),dt=Math.max(0,Math.min(.05,(n-last)/1000));/* время кадра бывает раньше last, если браузер занят */last=n;const x=v+(to-v)*(1-Math.exp(-dt*5));if(Math.abs(to-x)<.03)return set(to);set(x);id=requestAnimationFrame(f)};id=requestAnimationFrame(f)}};
 const NM=["Металл", "Стекло", "Керамика", "Диск знаков", "Сейф", "Номер", "Колесо", "Кнопка", "Кольцо", "Орбита", "Лепестки"],CAM={"c":[0,7.4,11.2],"t":[0,1.02,0],"f":2.72,"a":1.5,"sh":0.11,"r":2.55,"h":0.95,"o":-30,"lr":32.88},VV=document.body,V=()=>+VV.dataset.v,q0=+new URLSearchParams(location.search).get('v'),v0=q0===11?11:10;
 $('.vr').innerHTML=NM.map((n,i)=>`<button type="button" aria-label="${i+1}. ${n}">${i+1}<span> ${n}</span></button>`).join('');
 const dial=$('.dial'),lit=$('.lit');let ang=0,tgt=0,cur=-1;

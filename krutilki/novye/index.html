@@ -87,7 +87,7 @@ const ST=[['Идея','Определите будущие интеллекту�
 ['Монетизация','Управляйте коммерческой ценностью прав','Следите за лицензиями, условиями договоров и расходами.',[0,5]]];
 const SO=['Учёт и управление', 'Поиск товарных знаков', 'Мониторинг товарных знаков', 'Правовой анализ этикеток', 'Калькулятор пошлин', 'Подбор специалиста'];
 const nb=t=>t.replace(/(^|[\s ])(и|в|с|к|о|на|до|по|от|для|как) /gi,'$1$2\u00a0');ST.forEach(a=>{a[1]=nb(a[1]);a[2]=nb(a[2])});
-const ease=(get,set,done)=>{let id=0;return to=>{cancelAnimationFrame(id);if(calm){set(to);return done?.()}let last=performance.now();const f=n=>{const v=get(),dt=Math.min(.05,(n-last)/1000);last=n;const x=v+(to-v)*(1-Math.exp(-dt*7));if(Math.abs(to-x)<.0015*Math.max(1,Math.abs(to-v))+1e-3){set(to);return done?.()}set(x);id=requestAnimationFrame(f)};id=requestAnimationFrame(f)}};
+const ease=(get,set,done)=>{let id=0;return to=>{cancelAnimationFrame(id);if(calm){set(to);return done?.()}let last=performance.now();const f=n=>{const v=get(),dt=Math.max(0,Math.min(.05,(n-last)/1000));/* время кадра бывает раньше last, если браузер занят */last=n;const x=v+(to-v)*(1-Math.exp(-dt*7));if(Math.abs(to-x)<.0015*Math.max(1,Math.abs(to-v))+1e-3){set(to);return done?.()}set(x);id=requestAnimationFrame(f)};id=requestAnimationFrame(f)}};
 /* юридический знак этапа и что он значит */
 const ZN=[['NDA','Конфиденциальность'],['©','Авторское право'],['45','классов МКТУ'],['®','Товарный знак зарегистрирован'],['№','Номер в реестре'],['10','лет до продления знака'],['≈','Сходство обозначений'],['%','Роялти по лицензии']];
 /* варианты: 1-3 живут на соседней странице, 4-7 сняты по кадрам, 8-9 белая кнопка и оранжевое кольцо */
