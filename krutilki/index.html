@@ -131,7 +131,7 @@ function glass(cv,mode){const g=cv.getContext('webgl',{antialias:false,alpha:fal
 const ease=(get,set,done)=>{let id=0;return to=>{cancelAnimationFrame(id);if(calm){set(to);return done?.()}let last=performance.now();const f=n=>{const v=get(),dt=Math.min(.05,(n-last)/1000);last=n;const x=v+(to-v)*(1-Math.exp(-dt*7));if(Math.abs(to-x)<.0015*Math.max(1,Math.abs(to-v))+1e-3){set(to);return done?.()}set(x);id=requestAnimationFrame(f)};id=requestAnimationFrame(f)}};
 /* блок 1 */
 /* варианты 4 и дальше живут в папке novye */
-const NM=["Металл", "Стекло", "Керамика", "Диск знаков", "Сейф", "Номер", "Колесо", "Гильош", "Рёбра"],q9=+new URLSearchParams(location.search).get('v');if(q9>3&&q9<=NM.length)location.replace('novye/?v='+q9);$('.vr').innerHTML=NM.map((n,i)=>`<button type="button" aria-label="${i+1}. ${n}">${i+1}<span> ${n}</span></button>`).join('');
+const NM=["Металл", "Стекло", "Керамика", "Диск знаков", "Сейф", "Номер", "Колесо"],q9=+new URLSearchParams(location.search).get('v');if(q9>3&&q9<=NM.length)location.replace('novye/?v='+q9);$('.vr').innerHTML=NM.map((n,i)=>`<button type="button" aria-label="${i+1}. ${n}">${i+1}<span> ${n}</span></button>`).join('');
 const VV=document.body,V=()=>+VV.dataset.v,KEY={1:'m',2:'g',3:'w'};VV.dataset.v=[1,2,3].includes(+new URLSearchParams(location.search).get('v'))?new URLSearchParams(location.search).get('v'):1;
 const dial=$('.dial'),g1=$('#g1'),d1=glass($('canvas',g1),0),rg=$('.rg');let ang=0,tgt=0,cur=-1;
 /* та же камера, что в съёмке: точка на приборе (радиус, угол, высота) в проценты картинки */
